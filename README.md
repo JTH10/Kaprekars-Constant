@@ -1,85 +1,95 @@
-# Kaprekars-Constant
-A calculator for Kaprekar's constant
+# Kaprekar's Constant Calculator
 
+A small Python program that demonstrates Kaprekar's routine for the famous
+number **6174** (Kaprekar's constant).
 
-## About Kaprekars Constant:
-Kaprekar's constant, named after Indian mathematician D. R. Kaprekar, refers to the number 6174, which emerges from a fascinating process known as Kaprekar's routine. This routine reveals how a simple algorithm can lead to a fixed point, showcasing the elegance of number theory.
+---
 
-The process works as follows:
+## What Is Kaprekar's Constant?
 
-Start with any four-digit number that has at least two different digits.
+Kaprekar's constant, named after Indian mathematician D. R. Kaprekar, refers
+to the number **6174**, which emerges from a simple yet surprising process
+known as *Kaprekar's routine*.
 
-Rearrange its digits to form the largest and smallest possible numbers.
+The routine works as follows:
 
-Subtract the smaller number from the larger.
+1. Start with any **four-digit number** that has **at least two different digits**.
+2. Rearrange its digits to form the **largest** and **smallest** possible numbers.
+3. Subtract the smaller number from the larger.
+4. Repeat the process with the result.
 
-Repeat the process with the result.
+No matter which valid number you choose, the routine always reaches **6174**
+within at most seven iterations. Once 6174 is reached, it becomes stable:
 
-This routine will always reach 6174 within at most seven iterations. Once 6174 is reached, the process becomes stable:
-7641 − 1467 = 6174, repeating indefinitely.
+> 7641 − 1467 = 6174 → repeats indefinitely
 
-Example:
+This project implements Kaprekar’s routine programmatically and shows how a
+simple iterative algorithm can reveal interesting mathematical properties.
 
-Starting with 4321:
+---
 
-Descending: 4321
+## Project Goals
 
-Ascending: 1234
+- Implement a classic number-theory algorithm in Python
+- Practice clean, readable code and input validation
+- Create a simple, user-friendly command-line interface
 
-Subtract: 4321 − 1234 = 3087
+---
 
-Next: 8730 − 0378 = 8352
+## Prerequisites
 
-Then: 8532 − 2358 = 6174
+- Python **3.8+**
 
-No matter the valid starting number, the routine converges to 6174, making it a simple yet surprising demonstration of deterministic behavior in mathematics.
+Download Python from:  
+https://www.python.org/downloads/
 
-This project implements Kaprekar’s routine programmatically, highlighting how concise logic and iteration can uncover mathematical patterns.
+---
 
+## Usage
 
-## About the Calculator:
-This is a simple Python program that calculates Kaprekar's constant (6174) for any valid four-digit number using Kaprekar's routine.
+Clone the repository and run the script:
 
-### Prerequisites 
-Before running the program, ensure that Python 3 is installed on your system.
-You can download it from the official website: https://www.python.org/downloads/
+    git clone https://github.com/JTH10/Kaprekars-Constant.git
+    cd Kaprekars-Constant
+    python3 kc.py
 
-### Usage 
+You will be prompted to enter a four-digit number. The program will:
 
-To run the program, open a terminal and execute the script:
+1. Rearrange the digits in ascending and descending order  
+2. Subtract the smaller from the larger  
+3. Display each step of the routine  
+4. Continue until reaching Kaprekar's constant (6174)  
 
-python3 kc.py <br/>
+You can also pass the starting number as a command-line argument:
 
-You will be prompted to enter a four-digit number. The program will then:
+    python3 kc.py 1224
 
-Rearrange the digits in descending and ascending order.
+---
 
-Subtract the smaller number from the larger.
+## Example Output
 
-Display each step of the calculation.
+    Enter a 4-digit number (at least two different digits): 1224
+    4221 - 1224 = 2997
+    9972 - 2799 = 7173
+    7731 - 1377 = 6354
+    6543 - 3456 = 3087
+    8730 - 0378 = 8352
+    8532 - 2358 = 6174
+    You've reached Kaprekar's constant in 6 steps!
 
-Repeat the process until it reaches Kaprekar's constant (6174).
+---
 
-### Example 
-Here is an example of how to use the program:
+## Input Constraints
 
-$ python3 kc.py
-Give me a 4 digit number: 1224
-1224
-4221 - 1224 = 2997
-9972 - 2799 = 7173
-7731 - 1377 = 6354
-6543 - 3456 = 3087
-8730 - 0378 = 8352
-8532 - 2358 = 6174
+- The number must be **four digits** (e.g., `0123`, `1224`)  
+- It must contain **at least two different digits**  
 
-### Limitations 
-There are a few important constraints to keep in mind:
+Numbers with all identical digits (e.g., `1111`, `9999`) always subtract to
+zero instead of reaching 6174, so they are not valid starting values.
 
-The number must be four digits long (numbers like 0999 or 100 will not work unless padded or validated properly).
+---
 
-It must contain at least two different digits. Numbers with all identical digits (e.g., 1111, 2222) will always subtract to zero, not 6174.
+## License
 
-The process does not work with fewer than four digits without modification (though similar routines exist for 3-digit numbers and other bases).
-
-The program includes basic input validation to ensure these conditions are met.
+MIT License.  
+See `LICENSE` for details.
